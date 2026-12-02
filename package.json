@@ -1,0 +1,12 @@
+{
+  "name": "mck-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "kevinmccaskill.com",
+  "scripts": {
+    "start": "serve . -l tcp://0.0.0.0:${PORT:-3000} --no-port-switching"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
