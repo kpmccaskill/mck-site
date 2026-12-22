@@ -53,47 +53,43 @@ nav button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underl
 .pill{min-height:44px;padding:0 16px;border:1px solid #444;background:transparent;color:#CFCFCF;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer}
 .pill[aria-pressed="true"]{border-color:#fff;background:#fff;color:#0E0E0E}
 .tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:16px}
-.tile{background:#1C1C1C;border:1px solid #333;color:#EDEDED;text-align:left;padding:24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;font-family:inherit;transition:background-color .18s ease,border-color .18s ease}
+.tile{background:#1C1C1C;border:1px solid #333;color:#EDEDED;text-align:left;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;cursor:pointer;font-family:inherit;transition:background-color .18s ease,border-color .18s ease}
 .tile .top{display:flex;justify-content:space-between;gap:12px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9A9A9A}
 .tile .top span:last-child{color:#CFCFCF}
 .tile .bot{display:flex;flex-direction:column;gap:10px}
 .tile .tile-logo{max-height:56px;max-width:55%;width:auto;height:auto;display:block;align-self:flex-start;transition:filter .18s ease}
 .tile.short{padding:18px 24px}
 .tile.short .tile-logo{max-height:36px}
-.tile.tall .tile-logo{max-height:120px;max-width:45%}
 .tile .line{font-size:18px;line-height:1.3;color:#E2E2E2;max-width:460px}
 .tile.short .line{max-width:none}
-.tile:hover,.tile:focus-visible{background:var(--flood);border-color:var(--flood)}
+.tile:hover,.tile:focus-visible{text-decoration:none;background:var(--flood);border-color:var(--flood)}
 .tile:hover *,.tile:focus-visible *{color:var(--ink) !important}
 .tile:hover .tile-logo,.tile:focus-visible .tile-logo{filter:var(--logo-filter)}
 .tile:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .credit{margin-top:20px;font-size:11px;color:#7A7A7A;letter-spacing:.1em}
 
-/* modal */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:24px}
-.modal.open{display:flex}
-.sheet{width:100%;max-width:860px;max-height:90vh;overflow-y:auto;background:#161616;border:1px solid #444;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:40px;display:flex;flex-direction:column;gap:28px}
-.m-hero{margin:-40px -40px 0;height:300px;flex:none;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:center}
-.m-hero img{max-width:46%;max-height:150px;width:auto;height:auto;display:block}
-.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.m-head .t{display:flex;flex-direction:column;gap:10px}
-.m-head h2{margin:0;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em;color:#fff}
-.m-role{font-size:12px;letter-spacing:.06em;color:#B5B5B5}
-.x{flex:none;width:44px;height:44px;background:transparent;border:1px solid #555;color:#EDEDED;font-size:20px;cursor:pointer}
-.m-body{display:flex;flex-direction:column;gap:24px;border-top:1px solid #333;padding-top:24px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #333;padding-top:24px}
-.stats[hidden]{display:none}
-.stats div{display:flex;flex-direction:column;gap:6px}
-.stats b{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;color:#fff}
-.stats span{font-size:14px;line-height:1.4;color:#B5B5B5}
-.m-sec{display:flex;flex-direction:column;gap:8px}
-.m-sec .label{letter-spacing:.12em;font-size:11px}
-.m-sec p{margin:0;font-size:18px;line-height:1.6;color:#E2E2E2}
-.m-sec.big p{font-size:22px;line-height:1.45;font-weight:600;color:#fff}
-.m-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #333;padding-top:20px;font-size:12px;letter-spacing:.08em}
-.m-links{display:flex;flex-wrap:wrap;gap:20px}
-.m-btns{display:flex;flex-wrap:wrap;gap:12px}
-.back{min-height:44px;padding:0 18px;background:transparent;border:1px solid #555;color:#EDEDED;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer}
+/* case study page */
+.case{padding-bottom:120px}
+.case-bar{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.case-bar img{height:72px;width:auto;display:block}
+.case-bar a:last-child{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.12em}
+.case-head{padding-top:56px;padding-bottom:64px}
+.case-head h1{margin:20px 0 28px;font-weight:800;font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.035em;color:#fff;outline:none}
+.case-head p{margin:0;max-width:820px;font-size:clamp(22px,2.4vw,32px);line-height:1.3;color:#E2E2E2}
+.case-flood{height:clamp(240px,38vw,520px);display:flex;align-items:center;justify-content:center}
+.case-flood img{max-width:40%;max-height:46%;width:auto;height:auto;display:block}
+.case-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;padding-top:88px}
+.case-row h2{margin:0;font-weight:600;font-size:24px;line-height:1.3;color:#9A9A9A}
+.case-row p{margin:0;max-width:760px;font-size:20px;line-height:1.6;color:#E2E2E2}
+.case-row.big p{font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.2;letter-spacing:-.015em;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:88px}
+.stats b{display:block;margin-bottom:12px;font-weight:800;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.03em;color:#fff}
+.stats span{display:block;max-width:260px;font-size:16px;line-height:1.4;color:#B5B5B5}
+.case-foot{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:72px;font-size:13px;line-height:1.7;letter-spacing:.04em;color:#B5B5B5}
+.case-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:120px}
+.case-next .label{grid-column:1/-1;border-top:1px solid #333;padding-top:20px}
+.case-next .tile{min-height:260px;text-decoration:none}
+[hidden]{display:none !important}
 
 /* footer */
 footer{border-top:1px solid #333}
@@ -114,12 +110,17 @@ nav{gap:16px;font-size:11px}
 .intro-r{border-left:0;padding-left:0;border-top:1px solid #333;padding-top:24px}
 .tiles{grid-template-columns:1fr;grid-auto-rows:auto}
 .tile{grid-column:auto !important;grid-row:auto !important;min-height:220px}
-.sheet{padding:28px}
-.m-hero{margin:-28px -28px 0;height:220px}
-.m-head h2{font-size:34px}
-.stats{gap:16px}
-.stats b{font-size:23px}
-.stats span{font-size:13px}
+.case-bar{padding-top:20px;padding-bottom:20px}
+.case-bar img{height:52px}
+.case-foot{padding-top:48px}
+.case-head{padding-top:24px;padding-bottom:40px}
+.case-row{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:56px}
+.case-row h2{font-size:18px}
+.case-row p{font-size:18px}
+.stats{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
+.stats b{font-size:52px;margin-bottom:6px}
+.case-next{grid-template-columns:minmax(0,1fr);padding-top:80px}
+.case-next .tile{min-height:220px}
 footer .big{font-size:52px}
 }
 </style>
@@ -171,28 +172,7 @@ footer .big{font-size:52px}
 </section>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
-  <div class="sheet">
-    <div class="m-hero" id="m-hero"><img id="m-logo" alt=""></div>
-    <div class="m-head">
-      <div class="t">
-        <span class="label mono" id="m-kind"></span>
-        <h2 id="m-name"></h2>
-        <span class="m-role mono" id="m-role"></span>
-      </div>
-      <button class="x" id="m-x" aria-label="Close case study">×</button>
-    </div>
-    <div class="stats" id="m-stats"></div>
-    <div class="m-body" id="m-body"></div>
-    <div class="m-foot mono">
-      <div class="m-links" id="m-links"></div>
-      <div class="m-btns">
-        <button class="back" id="m-back">BACK TO WORK</button>
-        <button class="back" id="m-next"></button>
-      </div>
-    </div>
-  </div>
-</div>
+<article class="case" id="case" hidden></article>
 
 <footer>
   <div class="wrap">
@@ -211,18 +191,16 @@ const WORK = [
     line: 'Taking a direct-to-consumer protein brand to the masses',
     role: 'Brand Strategy, Brand Campaign, Influencer and UGC, Media Strategy',
     ask: '1st Phorm built its business selling direct. In 2026 it went national and took its newest products into retail.',
-    how: 'We audited the competition in protein bars and sticks to find the space nobody had claimed.',
     found: 'People want protein from a brand that knows its stuff and still fits the life they actually live. Nobody in the category was credible and relatable at once.',
-    changed: 'That became "Protein For Real Life," a 360 campaign across YouTube, CTV, TikTok and creators. It launched to support the brand\'s expansion into more points of retail.',
+    did: "A competitive audit of protein bars and sticks led to \"Protein For Real Life,\" a 360 campaign across YouTube, CTV, TikTok and creators. It launched to support the move into more points of retail.",
     links: [] },
   { id: 'spotify', name: 'Spotify Culture Next', kind: 'CULTURE REPORT', tags: ['research'], c: 5, r: 2, flood: '#1DB954', ink: '#0E0E0E', logo: 'assets/logos/spotify.png',
     line: 'Six months of research into how young people use audio to build their world',
     role: 'Strategist, Quantitative Research Lead',
     stats: [['9,000', 'survey responses'], ['1M+', 'page views'], ['25+', 'press hits']],
     ask: "Culture Next is Spotify's yearly read on how Gen Z and millennials make culture. This edition had to travel a lot further than a report.",
-    how: 'I led the quant: 9,000 survey responses, alongside 24 focus groups and 19 in-depth interviews over six months.',
     found: "Audio is where young people work out who they are and start building the world they'd rather live in. That gives Spotify a front-row seat to culture while it's still being made.",
-    changed: 'The research became a 76-page book, 16 localized white papers, a five-episode podcast and 11 short films shot in 8 countries. The 3D website that housed it won Awwwards Site of the Day.',
+    did: "I led the quant on six months of research, alongside focus groups and in-depth interviews. It became a 76-page book, a podcast, 11 short films and a website that won Awwwards Site of the Day.",
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/spotify-culture-next' }] },
   { id: 'tinder', name: 'Tinder', kind: 'CAMPUS FIELD PROGRAM', tags: ['field', 'strategy'], c: 4, r: 2, flood: '#FD267D', ink: '#FFFFFF', logo: 'assets/logos/tinder.png',
     line: 'Campuses with our ambassadors averaged 340 more Tinder U sign-ups',
@@ -230,24 +208,23 @@ const WORK = [
     stats: [['+340', 'sign-ups per school vs. campuses without ambassadors'], ['28,000', 'one-on-one conversations'], ['5,000+', 'concert tickets redeemed']],
     ask: 'Tinder wanted college students at the exact moment they were pulling away from dating apps.',
     found: "Students still wanted to meet people. They'd stopped believing an app could help with anything except a date, so Tinder had to be the reason everyone ended up in the same room.",
-    changed: 'Student ambassadors took Tinder onto campus one conversation at a time. Then came the Swipe Off, a national contest between schools, where campuses with ambassadors clearly outperformed the ones without. Temple won, and the prize was a Gunna and GloRilla show.',
+    did: "We put student ambassadors on campus and ran the Swipe Off, a national contest between schools. Temple won a Gunna and GloRilla show.",
     links: [{ label: 'College campaign', url: 'https://archrival.com/case-studies/tinder-college-campaign' }, { label: 'Swipe Off', url: 'https://archrival.com/case-studies/tinder-swipe-off' }] },
   { id: 'adidas', name: 'adidas Field Agents', kind: 'RETAIL FIELD PROGRAM', tags: ['field', 'strategy'], c: 4, r: 2, flood: '#000000', ink: '#FFFFFF', logo: 'assets/logos/adidas.png',
     line: '100+ agents in 1,000+ stores, and 2x sell-through on key products',
     role: 'Program Strategy, Impact Measurement Lead, Key Client Content',
     stats: [['2x', 'sell-through on key products'], ['1,000+', 'wholesale doors'], ['100+', 'field agents']],
-    ask: "Sporting goods retail is a fight for every young shopper. adidas needed to win it store by store, in doors like Foot Locker and Dick's Sporting Goods.",
-    how: 'I worked on the program strategy and led how we measured it, including the activation tiers and the KPI model.',
-    found: "A global brand wins locally through people. Shoppers and store associates will listen to someone from their city who lives in sneakers long before they'll read a display.",
-    changed: 'Agents trained associates, set merchandising and ran in-store events. They also sent local trends back to adidas, where they fed product design and marketing.',
+    ask: "Sporting goods retail is a fight for every young shopper. adidas needed to win it store by store.",
+    found: "A global brand wins locally through people. Shoppers will listen to someone from their city who lives in sneakers long before they'll read a display.",
+    did: "We put field agents in doors like Foot Locker and Dick's Sporting Goods to train associates, set merchandising and run events. I worked on the program strategy and led how we measured it.",
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/adidas-field-program' }] },
   { id: 'youtube', name: 'YouTube', kind: 'CONSUMPTION STUDY', tags: ['research'], c: 4, r: 2, flood: '#FF0000', ink: '#FFFFFF', logo: 'assets/logos/youtube.png',
     line: 'We took YouTube away for a week to find out why people watch',
     role: 'Lead Researcher',
     ask: 'YouTube came to us wanting to understand the "why" behind all that watching.',
-    how: 'We ran a quantitative study across North America and paired it with a week-long deprivation study. People gave up YouTube for seven days and told us what changed.',
+    stats: [['68%', 'of Gen Z respondents said creators and their communities are why they choose YouTube']],
     found: "People come for the creators. They find someone who's into the same thing they are, and then a whole community that's into it too.",
-    changed: "68% of Gen Z respondents said that's why they choose YouTube. The report went on to inform ad sales, thought leadership and a Think with Google piece.",
+    did: "We surveyed viewers across North America, then asked people to give up YouTube for a week. The report informed ad sales, thought leadership and a Think with Google piece.",
     links: [] },
   { id: 'hollister-collective', name: 'Hollister Collective', kind: 'TEEN AGENT PROGRAM', tags: ['field', 'strategy'], c: 6, r: 2, flood: '#1B365D', ink: '#FFFFFF', logo: 'assets/logos/hollister.png',
     line: '75 high school agents and a 7% sales lift in New York',
@@ -255,29 +232,27 @@ const WORK = [
     stats: [['+7%', 'sales in New York'], ['33%', "of Hollister's consumer social content made by agents"], ['+8%', 'brand awareness among parents in agent markets']],
     ask: 'Hollister needed to stay relevant with high schoolers, who can tell when a brand is trying too hard.',
     found: 'Teens look to each other to decide which brands are worth wearing. The most convincing person Hollister could put in front of a 16-year-old was another 16-year-old.',
-    changed: 'The team grew to 75 agents across ten markets. They ran local activations, made content and told Hollister what they really thought of its product and messaging. Online traffic rose 4%.',
+    did: "We built a team of high school agents across ten markets. They ran local activations, made content and told Hollister what they really thought of its product and messaging.",
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/hollister-collective-1' }] },
   { id: 'hollister-segmentation', name: 'Hollister Segmentation', kind: 'CONSUMER SEGMENTATION', tags: ['research'], c: 6, r: 1, flood: '#1B365D', ink: '#FFFFFF', logo: 'assets/logos/hollister.png',
     line: 'Six segments to show Hollister who it was missing',
     role: 'Lead Researcher',
     ask: "Hollister already had a segmentation of its customers. It couldn't see the people who weren't shopping there, or what would bring them in.",
-    found: 'How someone thinks and shops tells you more than a demographic can. We built six targetable segments around mindset and shopping behavior.',
-    changed: 'The segments gave Hollister a base for yearly marketing and campaign planning, with a clearer view of where the brand could widen the tent.',
+    found: 'How someone thinks and shops tells you more than a demographic can.',
+    did: "We built six targetable segments around mindset and shopping behavior, made to inform yearly marketing and campaign planning.",
     links: [] },
   { id: 'fifa', name: 'FIFA 20', kind: 'CONSUMER INSIGHTS', tags: ['research'], c: 6, r: 1, flood: '#0B1C3F', ink: '#FFFFFF', logo: 'assets/logos/easports.png',
     line: 'An honest audit of why people stopped watching',
     role: 'Lead Researcher',
     ask: 'FIFA 20 viewership dropped. EA Sports wanted an honest outside look at what would get people playing and watching again.',
-    how: 'We surveyed thousands of players, ran a diary study and sat down 1:1 with top pros.',
     found: 'Gaming has become a lifestyle where fashion, culture and competition mix. Gen Z wants in, and they expect to skip the gatekeeping that comes with traditional sports.',
-    changed: 'Our recommendations covered the game itself, how people watch it and live events. EA used them to inform FIFA 21 and the releases that followed.',
+    did: "We surveyed thousands of players, ran a diary study and sat down 1:1 with top pros. EA used our recommendations to inform FIFA 21 and the releases that followed.",
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/fifa20-insights' }] }
 ].map((w, i) => ({ ...w, num: String(i + 1).padStart(2, '0') }));
 
 const TYPES = [['research', 'RESEARCH'], ['strategy', 'STRATEGY'], ['field', 'FIELD MARKETING']].filter(([id]) => WORK.some((w) => w.tags.includes(id)));
 const LABEL = { research: 'RESEARCH', strategy: 'STRATEGY', field: 'FIELD MARKETING' };
 let filter = 'all';
-let lastFocus = null;
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, kids = []) => {
   const n = document.createElement(tag);
@@ -309,63 +284,79 @@ function render() {
   const tiles = $('tiles'); tiles.replaceChildren();
   shown.forEach((w) => {
     const c = even ? cols : w.c, r = even ? 2 : w.r;
-    const t = el('button', { class: 'tile' + (r === 1 && !even ? ' short' : '') + (r >= 3 && !even ? ' tall' : ''), 'aria-label': 'Open the ' + w.name + ' case study', onclick: (e) => open(w, e.currentTarget) }, [
-      el('span', { class: 'top' }, [el('span', { text: w.num + ' · ' + w.kind }), el('span', { text: w.tags.map((x) => x.toUpperCase()).join(' / ') })]),
-      el('span', { class: 'bot' }, [el('img', { class: 'tile-logo', src: w.logo, alt: w.name }), el('span', { class: 'line', text: w.line })])
-    ]);
-    t.style.cssText = 'grid-column: span ' + c + '; grid-row: span ' + r + '; --flood: ' + w.flood + '; --ink: ' + w.ink + '; --logo-filter: ' + (w.ink === '#FFFFFF' ? 'none' : 'brightness(0)');
+    const t = tile(w, (r === 1 && !even ? ' short' : ''));
+    t.style.gridColumn = 'span ' + c; t.style.gridRow = 'span ' + r;
+    t.addEventListener('click', () => { homeScroll = scrollY; });
     tiles.appendChild(t);
   });
 }
 
-const page = document.querySelectorAll('.hero-sec, main, footer');
+const HOME = document.querySelectorAll('.hero-sec, main');
+const TITLE = document.title;
+let homeScroll = null;
 
-function open(w, from) {
-  if (from) lastFocus = from;
-  $('m-hero').style.background = w.flood;
-  $('m-logo').src = w.logo;
-  $('m-logo').style.filter = w.ink === '#FFFFFF' ? 'none' : 'brightness(0)';
-  $('m-kind').textContent = w.num + ' · ' + w.kind + ' · ' + w.tags.map((x) => LABEL[x]).join(' / ');
-  $('m-name').textContent = w.name;
-  $('m-role').textContent = w.role ? 'MY ROLE · ' + w.role : '';
-  $('m-stats').hidden = !w.stats;
-  $('m-stats').replaceChildren(...(w.stats || []).map(([n, t]) => el('div', {}, [el('b', { text: n }), el('span', { text: t })])));
-  const body = $('m-body'); body.replaceChildren();
-  [['THE ASK', w.ask, ''], ['HOW WE GOT THERE', w.how, ''], ['WHAT WE FIGURED OUT', w.found, ' big'], ['WHAT IT CHANGED', w.changed, '']].forEach(([lab, txt, cls]) => {
-    if (txt) body.appendChild(el('div', { class: 'm-sec' + cls }, [el('span', { class: 'label mono', text: lab }), el('p', { text: txt })]));
-  });
-  const links = $('m-links'); links.replaceChildren();
-  w.links.forEach((l) => links.appendChild(el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label + ' ↗' })));
-  const next = WORK[(WORK.indexOf(w) + 1) % WORK.length];
-  $('m-next').textContent = 'NEXT: ' + next.name.toUpperCase() + ' →';
-  $('m-next').onclick = () => open(next);
-  history.replaceState(null, '', '#' + w.id);
-  $('modal').classList.add('open');
-  document.querySelector('.sheet').scrollTop = 0;
-  page.forEach((n) => { n.inert = true; });
-  document.body.style.overflow = 'hidden';
-  $('m-x').focus();
+function tile(w, cls) {
+  const t = el('a', { class: 'tile' + (cls || ''), href: '#' + w.id }, [
+    el('span', { class: 'top' }, [el('span', { text: w.num + ' · ' + w.kind }), el('span', { text: w.tags.map((x) => x.toUpperCase()).join(' / ') })]),
+    el('span', { class: 'bot' }, [el('img', { class: 'tile-logo', src: w.logo, alt: w.name }), el('span', { class: 'line', text: w.line })])
+  ]);
+  t.style.cssText = '--flood: ' + w.flood + '; --ink: ' + w.ink + '; --logo-filter: ' + (w.ink === '#FFFFFF' ? 'none' : 'brightness(0)');
+  return t;
 }
-function close() {
-  $('modal').classList.remove('open');
-  document.body.style.overflow = '';
-  page.forEach((n) => { n.inert = false; });
-  history.replaceState(null, '', location.pathname + location.search);
-  if (lastFocus) lastFocus.focus();
+
+function showCase(w) {
+  const row = (title, text, cls) => el('section', { class: 'wrap case-row' + (cls || '') }, [el('h2', { text: title }), el('p', { text })]);
+  const logo = el('img', { src: w.logo, alt: '' });
+  logo.style.filter = w.ink === '#FFFFFF' ? 'none' : 'brightness(0)';
+  const flood = el('div', { class: 'case-flood' }, [logo]);
+  flood.style.background = w.flood;
+  const h1 = el('h1', { text: w.name, tabindex: '-1' });
+  const i = WORK.indexOf(w);
+  const next = [1, 2].map((n) => WORK[(i + n) % WORK.length]);
+
+  $('case').replaceChildren(
+    el('div', { class: 'wrap case-bar' }, [
+      el('a', { href: '#top', 'aria-label': 'McK home' }, [el('img', { src: 'assets/mck.svg', alt: 'McK' })]),
+      el('a', { class: 'mono', href: '#work', text: 'ALL WORK' })
+    ]),
+    el('div', { class: 'wrap case-head' }, [el('span', { class: 'label mono', text: w.kind }), h1, el('p', { text: w.line })]),
+    flood,
+    row('The ask', w.ask),
+    row('What we figured out', w.found, ' big'),
+    row('What we did', w.did),
+    ...(w.stats ? [el('section', { class: 'wrap stats', 'aria-label': 'Results' }, w.stats.map(([n, t]) => el('div', {}, [el('b', { text: n }), el('span', { text: t })])))] : []),
+    el('div', { class: 'wrap case-foot mono' }, [
+      ...(w.role ? [el('span', { text: 'My role: ' + w.role })] : []),
+      ...w.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label + ' ↗' }))
+    ]),
+    el('div', { class: 'wrap case-next', role: 'navigation', 'aria-label': 'More work' }, [el('span', { class: 'label mono', text: 'MORE WORK' }), ...next.map((n) => tile(n))])
+  );
+  HOME.forEach((n) => { n.hidden = true; });
+  $('case').hidden = false;
+  document.title = w.name + ' | Kevin McCaskill';
+  scrollTo({ top: 0, behavior: 'instant' });
+  h1.focus({ preventScroll: true });
 }
-$('m-x').addEventListener('click', close);
-$('m-back').addEventListener('click', close);
-$('modal').addEventListener('click', (e) => { if (e.target === $('modal')) close(); });
-$('modal').addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-render();
+
+function showHome() {
+  if ($('case').hidden) return;
+  $('case').hidden = true;
+  HOME.forEach((n) => { n.hidden = false; });
+  document.title = TITLE;
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: 'instant' });
+  else scrollTo({ top: homeScroll || 0, behavior: 'instant' });
+}
 
 // each case study has its own link, e.g. kevinmccaskill.com/#tinder
-function openFromHash() {
+function route() {
   const w = WORK.find((x) => x.id === location.hash.slice(1));
-  if (w) open(w);
+  if (w) showCase(w); else showHome();
 }
-addEventListener('hashchange', openFromHash);
-openFromHash();
+addEventListener('hashchange', route);
+
+render();
+route();
 </script>
 </body>
 </html>
