@@ -7,7 +7,7 @@
 <meta name="description" content="Kevin McCaskill (McK). Twelve years in brand strategy, consumer research and field marketing for adidas, Spotify, YouTube, Tinder and Hollister.">
 <meta property="og:title" content="Kevin McCaskill | McK">
 <meta property="og:description" content="Brand strategy, consumer insights and field marketing. I help brands and marketers make sense of the mess.">
-<meta property="og:image" content="assets/kevin.jpg">
+<meta property="og:image" content="https://www.kevinmccaskill.com/assets/kevin.jpg">
 <link rel="icon" href="assets/mck.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,9 +58,11 @@ nav button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underl
 .tile .top span:last-child{color:#CFCFCF}
 .tile .bot{display:flex;flex-direction:column;gap:10px}
 .tile .tile-logo{max-height:56px;max-width:55%;width:auto;height:auto;display:block;align-self:flex-start;transition:filter .18s ease}
-.tile.short .tile-logo{max-height:40px}
+.tile.short{padding:18px 24px}
+.tile.short .tile-logo{max-height:36px}
 .tile.tall .tile-logo{max-height:120px;max-width:45%}
-.tile .line{font-size:15px;color:#B5B5B5;max-width:460px}
+.tile .line{font-size:18px;line-height:1.3;color:#E2E2E2;max-width:460px}
+.tile.short .line{max-width:none}
 .tile:hover,.tile:focus-visible{background:var(--flood);border-color:var(--flood)}
 .tile:hover *,.tile:focus-visible *{color:var(--ink) !important}
 .tile:hover .tile-logo,.tile:focus-visible .tile-logo{filter:var(--logo-filter)}
@@ -79,12 +81,18 @@ nav button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underl
 .m-role{font-size:12px;letter-spacing:.06em;color:#B5B5B5}
 .x{flex:none;width:44px;height:44px;background:transparent;border:1px solid #555;color:#EDEDED;font-size:20px;cursor:pointer}
 .m-body{display:flex;flex-direction:column;gap:24px;border-top:1px solid #333;padding-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #333;padding-top:24px}
+.stats[hidden]{display:none}
+.stats div{display:flex;flex-direction:column;gap:6px}
+.stats b{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;color:#fff}
+.stats span{font-size:14px;line-height:1.4;color:#B5B5B5}
 .m-sec{display:flex;flex-direction:column;gap:8px}
 .m-sec .label{letter-spacing:.12em;font-size:11px}
 .m-sec p{margin:0;font-size:18px;line-height:1.6;color:#E2E2E2}
 .m-sec.big p{font-size:22px;line-height:1.45;font-weight:600;color:#fff}
 .m-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #333;padding-top:20px;font-size:12px;letter-spacing:.08em}
 .m-links{display:flex;flex-wrap:wrap;gap:20px}
+.m-btns{display:flex;flex-wrap:wrap;gap:12px}
 .back{min-height:44px;padding:0 18px;background:transparent;border:1px solid #555;color:#EDEDED;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer}
 
 /* footer */
@@ -109,6 +117,9 @@ nav{gap:16px;font-size:11px}
 .sheet{padding:28px}
 .m-hero{margin:-28px -28px 0;height:220px}
 .m-head h2{font-size:34px}
+.stats{gap:16px}
+.stats b{font-size:23px}
+.stats span{font-size:13px}
 footer .big{font-size:52px}
 }
 </style>
@@ -171,10 +182,14 @@ footer .big{font-size:52px}
       </div>
       <button class="x" id="m-x" aria-label="Close case study">×</button>
     </div>
+    <div class="stats" id="m-stats"></div>
     <div class="m-body" id="m-body"></div>
     <div class="m-foot mono">
       <div class="m-links" id="m-links"></div>
-      <button class="back" id="m-back">BACK TO WORK</button>
+      <div class="m-btns">
+        <button class="back" id="m-back">BACK TO WORK</button>
+        <button class="back" id="m-next"></button>
+      </div>
     </div>
   </div>
 </div>
@@ -192,47 +207,62 @@ footer .big{font-size:52px}
 
 <script>
 const WORK = [
-  { name: 'Spotify Culture Next', kind: 'CULTURE REPORT', tags: ['research'], c: 7, r: 2, flood: '#1DB954', ink: '#0E0E0E', logo: 'assets/logos/spotify.png',
-    line: '9,000 surveys and 8 countries on how young people live through audio',
+  { id: 'spotify', name: 'Spotify Culture Next', kind: 'CULTURE REPORT', tags: ['research'], c: 7, r: 2, flood: '#1DB954', ink: '#0E0E0E', logo: 'assets/logos/spotify.png',
+    line: 'Six months of research into how young people use audio to build their world',
     role: 'Strategist, Quantitative Research Lead',
-    ask: "Culture Next is Spotify's yearly read on how Gen Z and millennials make culture. This time they wanted it to go well past a report.",
-    found: 'Audio sits at the center of how young people build their world, positioning Spotify as the leader in how culture is built.',
-    changed: 'Six months of research (24 focus groups, 19 interviews, 9,000 surveys) became a 76-page book, 16 localized white papers, a 3D website, a five-episode podcast and 11 short films shot in 8 countries. It pulled 1M+ page views, 25+ press hits and an Awwwards Site of the Day.',
+    stats: [['9,000', 'survey responses'], ['1M+', 'page views'], ['25+', 'press hits']],
+    ask: "Culture Next is Spotify's yearly read on how Gen Z and millennials make culture. This edition had to travel a lot further than a report.",
+    how: 'I led the quant: 9,000 survey responses, alongside 24 focus groups and 19 in-depth interviews over six months.',
+    found: "Audio is where young people work out who they are and start building the world they'd rather live in. That gives Spotify a front-row seat to culture while it's still being made.",
+    changed: 'The research became a 76-page book, 16 localized white papers, a five-episode podcast and 11 short films shot in 8 countries. The 3D website that housed it won Awwwards Site of the Day.',
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/spotify-culture-next' }] },
-  { name: 'Tinder', kind: 'CAMPUS FIELD PROGRAM', tags: ['field', 'strategy'], c: 5, r: 2, flood: '#FD267D', ink: '#FFFFFF', logo: 'assets/logos/tinder.png',
-    line: 'Ambassador campuses averaged 340 more Tinder U sign-ups per school',
+  { id: 'tinder', name: 'Tinder', kind: 'CAMPUS FIELD PROGRAM', tags: ['field', 'strategy'], c: 5, r: 2, flood: '#FD267D', ink: '#FFFFFF', logo: 'assets/logos/tinder.png',
+    line: 'Campuses with our ambassadors averaged 340 more Tinder U sign-ups',
     role: 'Program Strategy',
-    ask: "Get Gen Z college students on Tinder at a time when they're pulling away from dating apps.",
-    found: "They weren't rejecting connection. They were rejecting the idea that an app is only for dates. Tinder had to be the thing that gets people in the same room.",
-    changed: "Campus ambassadors had 28,000 one-on-one conversations and reached 580,000 students. In the Swipe Off, ambassador campuses averaged 340 more Tinder U sign-ups than campuses without them, and Temple's win became a Gunna and GloRilla show with 5,000+ tickets redeemed.",
+    stats: [['+340', 'sign-ups per school vs. campuses without ambassadors'], ['28,000', 'one-on-one conversations'], ['5,000+', 'concert tickets redeemed']],
+    ask: 'Tinder wanted college students at the exact moment they were pulling away from dating apps.',
+    found: "Students still wanted to meet people. They'd stopped believing an app could help with anything except a date, so Tinder had to be the reason everyone ended up in the same room.",
+    changed: 'Student ambassadors took Tinder onto campus one conversation at a time. Then came the Swipe Off, a national contest between schools, where campuses with ambassadors clearly outperformed the ones without. Temple won, and the prize was a Gunna and GloRilla show.',
     links: [{ label: 'College campaign', url: 'https://archrival.com/case-studies/tinder-college-campaign' }, { label: 'Swipe Off', url: 'https://archrival.com/case-studies/tinder-swipe-off' }] },
-  { name: 'adidas Field Agents', kind: 'RETAIL FIELD PROGRAM', tags: ['field', 'strategy'], c: 4, r: 2, flood: '#000000', ink: '#FFFFFF', logo: 'assets/logos/adidas.png',
-    line: '100+ agents in 1,000+ stores. 2x sell-through on key products.',
-    role: 'Program Strategy, Impact Measurement Leadership, Key Client Content',
-    ask: "Sporting goods retail is a fight for every young shopper. adidas needed to show up locally in the doors that matter, Foot Locker and Dick's Sporting Goods included.",
-    found: 'A global brand wins locally through people. Shoppers and store associates trust someone who lives where sport meets style more than any display.',
-    changed: 'Over 100 agents across 1,000+ wholesale doors trained associates, set merchandising, ran events and fed local trends back to the product team. Key products hit 2x sell-through.',
+  { id: 'adidas', name: 'adidas Field Agents', kind: 'RETAIL FIELD PROGRAM', tags: ['field', 'strategy'], c: 4, r: 2, flood: '#000000', ink: '#FFFFFF', logo: 'assets/logos/adidas.png',
+    line: '100+ agents in 1,000+ stores, and 2x sell-through on key products',
+    role: 'Program Strategy, Impact Measurement Lead, Key Client Content',
+    stats: [['2x', 'sell-through on key products'], ['1,000+', 'wholesale doors'], ['100+', 'field agents']],
+    ask: "Sporting goods retail is a fight for every young shopper. adidas needed to win it store by store, in doors like Foot Locker and Dick's Sporting Goods.",
+    how: 'I worked on the program strategy and led how we measured it, including the activation tiers and the KPI model.',
+    found: "A global brand wins locally through people. Shoppers and store associates will listen to someone from their city who lives in sneakers long before they'll read a display.",
+    changed: 'Agents trained associates, set merchandising and ran in-store events. They also sent local trends back to adidas, where they fed product design and marketing.',
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/adidas-field-program' }] },
-  { name: 'YouTube', kind: 'CONSUMPTION STUDY', tags: ['research'], c: 4, r: 2, flood: '#FF0000', ink: '#FFFFFF', logo: 'assets/logos/youtube.png',
-    line: 'A deep dive into the "why" behind YouTube viewership',
+  { id: 'youtube', name: 'YouTube', kind: 'CONSUMPTION STUDY', tags: ['research'], c: 4, r: 2, flood: '#FF0000', ink: '#FFFFFF', logo: 'assets/logos/youtube.png',
+    line: 'We took YouTube away for a week to find out why people watch',
     role: 'Lead Researcher',
-    ask: 'YouTube came to us wanting to dig into the "why" behind YouTube. We partnered on a North American quantitative study, paired with a week-long "YouTube deprivation" study, to uncover how people use the platform and how removing it changed their lives.',
-    found: "The real magic of YouTube is its deep pool of relatable, relevant and authentic creators building the connections and communities that bring people together around the content they love. 68% of Gen Z respondents say that's why they choose YouTube.",
-    changed: 'A water-tight report that informed ad sales, thought leadership and a Think with Google piece.',
+    ask: 'YouTube came to us wanting to understand the "why" behind all that watching.',
+    how: 'We ran a quantitative study across North America and paired it with a week-long deprivation study. People gave up YouTube for seven days and told us what changed.',
+    found: "People come for the creators. They find someone who's into the same thing they are, and then a whole community that's into it too.",
+    changed: "68% of Gen Z respondents said that's why they choose YouTube. The report went on to inform ad sales, thought leadership and a Think with Google piece.",
     links: [] },
-  { name: 'Hollister', kind: 'CONSUMER SEGMENTATION', tags: ['research'], c: 4, r: 1, flood: '#1B365D', ink: '#FFFFFF', logo: 'assets/logos/hollister.png',
-    line: 'A US consumer segmentation to build the next era of growth on',
+  { id: 'hollister-collective', name: 'Hollister Collective', kind: 'TEEN AGENT PROGRAM', tags: ['field', 'strategy'], c: 4, r: 2, flood: '#1B365D', ink: '#FFFFFF', logo: 'assets/logos/hollister.png',
+    line: '75 high school agents and a 7% sales lift in New York',
+    role: '',
+    stats: [['+7%', 'sales in New York'], ['33%', "of Hollister's consumer social content made by agents"], ['+8%', 'brand awareness among parents in agent markets']],
+    ask: 'Hollister needed to stay relevant with high schoolers, who can tell when a brand is trying too hard.',
+    found: 'Teens look to each other to decide which brands are worth wearing. The most convincing person Hollister could put in front of a 16-year-old was another 16-year-old.',
+    changed: 'The team grew to 75 agents across ten markets. They ran local activations, made content and told Hollister what they really thought of its product and messaging. Online traffic rose 4%.',
+    links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/hollister-collective-1' }] },
+  { id: 'hollister-segmentation', name: 'Hollister Segmentation', kind: 'CONSUMER SEGMENTATION', tags: ['research'], c: 6, r: 1, flood: '#1B365D', ink: '#FFFFFF', logo: 'assets/logos/hollister.png',
+    line: 'Six segments to show Hollister who it was missing',
     role: 'Lead Researcher',
-    ask: "Hollister had a customer segmentation, but needed a better view of who wasn't shopping them, and what they could do to widen the tent and appeal to new consumers.",
-    found: 'Six targetable segments, separated by psychographics and shopping behaviors, to inform yearly marketing and campaign planning.',
-    changed: '',
+    ask: "Hollister already had a segmentation of its customers. It couldn't see the people who weren't shopping there, or what would bring them in.",
+    found: 'How someone thinks and shops tells you more than a demographic can. We built six targetable segments around mindset and shopping behavior.',
+    changed: 'The segments gave Hollister a base for yearly marketing and campaign planning, with a clearer view of where the brand could widen the tent.',
     links: [] },
-  { name: 'FIFA 20', kind: 'CONSUMER INSIGHTS', tags: ['research'], c: 4, r: 1, flood: '#0B1C3F', ink: '#FFFFFF', logo: 'assets/logos/easports.png',
+  { id: 'fifa', name: 'FIFA 20', kind: 'CONSUMER INSIGHTS', tags: ['research'], c: 6, r: 1, flood: '#0B1C3F', ink: '#FFFFFF', logo: 'assets/logos/easports.png',
     line: 'An honest audit of why people stopped watching',
     role: 'Lead Researcher',
-    ask: 'FIFA 20 viewership dropped, and EA Sports wanted an outside, honest look at what would get people playing and watching again.',
-    found: "Gaming isn't a purchase anymore. It's a lifestyle where fashion, culture and competition mix, and Gen Z expects a way in without the gatekeeping of traditional sports.",
-    changed: 'Surveys with thousands of players, a diary study and 1:1s with top pros turned into recommendations across the game, viewing and live events. EA used them to shape FIFA 21.',
+    ask: 'FIFA 20 viewership dropped. EA Sports wanted an honest outside look at what would get people playing and watching again.',
+    how: 'We surveyed thousands of players, ran a diary study and sat down 1:1 with top pros.',
+    found: 'Gaming has become a lifestyle where fashion, culture and competition mix. Gen Z wants in, and they expect to skip the gatekeeping that comes with traditional sports.',
+    changed: 'Our recommendations covered the game itself, how people watch it and live events. EA used them to inform FIFA 21 and the releases that followed.',
     links: [{ label: 'Public case study', url: 'https://archrival.com/case-studies/fifa20-insights' }] }
 ].map((w, i) => ({ ...w, num: String(i + 1).padStart(2, '0') }));
 
@@ -280,27 +310,39 @@ function render() {
   });
 }
 
+const page = document.querySelectorAll('.hero-sec, main, footer');
+
 function open(w, from) {
-  lastFocus = from;
+  if (from) lastFocus = from;
   $('m-hero').style.background = w.flood;
   $('m-logo').src = w.logo;
   $('m-logo').style.filter = w.ink === '#FFFFFF' ? 'none' : 'brightness(0)';
   $('m-kind').textContent = w.num + ' · ' + w.kind + ' · ' + w.tags.map((x) => LABEL[x]).join(' / ');
   $('m-name').textContent = w.name;
-  $('m-role').textContent = 'MY ROLE · ' + w.role;
+  $('m-role').textContent = w.role ? 'MY ROLE · ' + w.role : '';
+  $('m-stats').hidden = !w.stats;
+  $('m-stats').replaceChildren(...(w.stats || []).map(([n, t]) => el('div', {}, [el('b', { text: n }), el('span', { text: t })])));
   const body = $('m-body'); body.replaceChildren();
-  [['THE ASK', w.ask, ''], ['WHAT WE FIGURED OUT', w.found, ' big'], ['WHAT IT CHANGED', w.changed, '']].forEach(([lab, txt, cls]) => {
+  [['THE ASK', w.ask, ''], ['HOW WE GOT THERE', w.how, ''], ['WHAT WE FIGURED OUT', w.found, ' big'], ['WHAT IT CHANGED', w.changed, '']].forEach(([lab, txt, cls]) => {
     if (txt) body.appendChild(el('div', { class: 'm-sec' + cls }, [el('span', { class: 'label mono', text: lab }), el('p', { text: txt })]));
   });
   const links = $('m-links'); links.replaceChildren();
   w.links.forEach((l) => links.appendChild(el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label + ' ↗' })));
+  const next = WORK[(WORK.indexOf(w) + 1) % WORK.length];
+  $('m-next').textContent = 'NEXT: ' + next.name.toUpperCase() + ' →';
+  $('m-next').onclick = () => open(next);
+  history.replaceState(null, '', '#' + w.id);
   $('modal').classList.add('open');
+  document.querySelector('.sheet').scrollTop = 0;
+  page.forEach((n) => { n.inert = true; });
   document.body.style.overflow = 'hidden';
   $('m-x').focus();
 }
 function close() {
   $('modal').classList.remove('open');
   document.body.style.overflow = '';
+  page.forEach((n) => { n.inert = false; });
+  history.replaceState(null, '', location.pathname + location.search);
   if (lastFocus) lastFocus.focus();
 }
 $('m-x').addEventListener('click', close);
@@ -308,6 +350,14 @@ $('m-back').addEventListener('click', close);
 $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) close(); });
 $('modal').addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 render();
+
+// each case study has its own link, e.g. kevinmccaskill.com/#tinder
+function openFromHash() {
+  const w = WORK.find((x) => x.id === location.hash.slice(1));
+  if (w) open(w);
+}
+addEventListener('hashchange', openFromHash);
+openFromHash();
 </script>
 </body>
 </html>
